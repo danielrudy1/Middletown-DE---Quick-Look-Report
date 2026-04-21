@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Middletown, DE &ndash; Tap Water Quality | TownWaterCheck Quick Look Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Source Sans 3','Segoe UI',Arial,sans-serif; background:#dde6ef; color:#1e2a35; font-size:15px; line-height:1.75; }
+    h1,h2,h3,h4 { font-family:'Montserrat',Arial,sans-serif; }
+    .page-wrap { max-width:920px; margin:24px auto; background:#f7f9fb; border-radius:12px; overflow:hidden; box-shadow:0 8px 40px rgba(0,60,100,0.18); }
+    .header { background:linear-gradient(135deg,#004f80 0%,#006FAC 45%,#0d91cc 100%); position:relative; }
+    .header::after { content:''; display:block; height:5px; background:linear-gradient(90deg,#2BB24B,#119DD9,#2BB24B); }
+    .header-top { display:flex; align-items:center; justify-content:space-between; padding:14px 26px 10px; }
+    .report-badge { background:rgba(255,255,255,0.15); color:#c8e8f7; font-family:'Montserrat',sans-serif; font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 9px; border-radius:20px; display:inline-block; }
+    .site-name { color:#2BB24B; font-family:'Montserrat',sans-serif; font-weight:800; font-size:14px; display:block; margin-top:4px; }
+    .logo-wrap { background:#ffffff; border-radius:10px; padding:6px 10px; box-shadow:0 2px 8px rgba(0,0,0,0.15); }
+    .logo-wrap img { height:54px; width:auto; }
+    .header-body { display:flex; align-items:flex-end; justify-content:space-between; padding:4px 26px 0; }
+    .header-title { flex:1; padding-bottom:18px; }
+    .header-title h1 { color:#fff; font-size:36px; font-weight:800; line-height:1.1; text-shadow:0 2px 8px rgba(0,0,0,0.25); }
+    .county { color:#a8d8f0; font-size:16px; font-weight:600; display:block; margin-top:3px; }
+    .subtitle { margin-top:8px; color:#d0edf9; font-size:13px; font-style:italic; }
+    .data-banner { background:rgba(0,0,0,0.18); padding:7px 26px; display:flex; align-items:center; gap:10px; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; color:#c8e8f7; letter-spacing:0.8px; text-transform:uppercase; border-top:1px solid rgba(255,255,255,0.1); }
+    .data-banner span { color:#2BB24B; }
+    .content { padding:26px 28px 36px; }
+    .intro-box { background:linear-gradient(135deg,#e8f6fd 60%,#d4f0e8); border:1px solid #90cce8; border-left:5px solid #2BB24B; border-radius:10px; padding:16px 20px; font-size:14px; color:#1a4a6a; line-height:1.75; margin-bottom:22px; font-style:italic; }
+    .intro-box strong { color:#004f80; font-style:normal; font-weight:700; }
+    .scorecard { background:#fff; border:1px solid #d0e4f0; border-radius:10px; padding:16px 20px; margin-bottom:24px; box-shadow:0 3px 12px rgba(0,60,100,0.07); }
+    .scorecard-title { font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; color:#006FAC; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; }
+    .scorecard-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .sc-item { display:flex; align-items:center; gap:8px; font-size:12px; font-family:'Montserrat',sans-serif; font-weight:600; color:#1e2a35; }
+    .sc-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+    .sc-red   { background:#c0392b; } .sc-amber { background:#e67e22; }
+    .sc-green { background:#2BB24B; } .sc-blue  { background:#119DD9; }
+    .map-wrap { margin-bottom:28px; border-radius:12px; overflow:hidden; border:2px solid #b8d8ee; box-shadow:0 3px 14px rgba(0,80,140,0.1); }
+    .map-wrap iframe { display:block; width:100%; height:280px; border:none; }
+    .section-header { display:flex; align-items:center; gap:12px; padding:12px 18px; background:linear-gradient(90deg,#004f80,#006FAC); border-radius:10px 10px 0 0; margin-top:30px; box-shadow:0 3px 10px rgba(0,70,120,0.2); }
+    .section-icon { width:34px; height:34px; background:rgba(255,255,255,0.18); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .section-icon svg { width:18px; height:18px; }
+    .section-meta { display:flex; flex-direction:column; gap:1px; }
+    .section-num-label { color:#a8d8f0; font-family:'Montserrat',sans-serif; font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+    .section-title { color:#fff; font-family:'Montserrat',sans-serif; font-weight:700; font-size:13.5px; line-height:1.3; }
+    .verdict { display:flex; align-items:center; gap:10px; padding:9px 18px; font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.3px; }
+    .verdict-red   { background:#c0392b; color:#fff; } .verdict-amber { background:#e67e22; color:#fff; }
+    .verdict-green { background:#2BB24B; color:#fff; } .verdict-blue  { background:#119DD9; color:#fff; }
+    .verdict-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.7); flex-shrink:0; }
+    .card { background:#fff; border:1px solid #d8e8f2; border-top:none; border-radius:0 0 10px 10px; padding:20px 22px; font-size:14px; line-height:1.8; color:#1e2a35; box-shadow:0 4px 16px rgba(0,60,100,0.07); margin-bottom:4px; }
+    .card p { margin-bottom:13px; } .card p:last-child { margin-bottom:0; }
+    .card ul { padding-left:20px; margin-bottom:13px; } .card ul li { margin-bottom:6px; }
+    .stat-row { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0; }
+    .stat-card { flex:1; min-width:130px; border-radius:10px; padding:14px 16px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.08); }
+    .stat-value { font-family:'Montserrat',sans-serif; font-size:28px; font-weight:800; line-height:1.1; }
+    .stat-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-top:4px; opacity:.85; }
+    .stat-sub   { font-size:11px; margin-top:5px; opacity:.7; line-height:1.4; }
+    .stat-red   { background:#fff0ef; color:#b92d20; border:1.5px solid #f5b4ae; }
+    .stat-amber { background:#fff8ec; color:#955d00; border:1.5px solid #f5d08a; }
+    .stat-green { background:#edfaf2; color:#1a7a35; border:1.5px solid #8fdba8; }
+    .stat-blue  { background:#e8f6fd; color:#004f80; border:1.5px solid #90cce8; }
+    .risk-bar-group { margin:16px 0; display:flex; flex-direction:column; gap:18px; }
+    .risk-bar-header { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; }
+    .risk-bar-name { font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; color:#1e2a35; }
+    .risk-bar-values { font-size:11px; color:#888; }
+    .risk-bar-track { height:14px; background:#e8eef4; border-radius:7px; position:relative; }
+    .risk-bar-fill { height:100%; border-radius:7px; }
+    .risk-bar-fill.below    { background:linear-gradient(90deg,#2ecc71,#27ae60); }
+    .risk-bar-mcl { position:absolute; top:-3px; bottom:-3px; width:2px; background:#c0392b; border-radius:1px; }
+    .risk-bar-mcl::after { content:'MCL'; position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:9px; font-weight:700; color:#c0392b; white-space:nowrap; font-family:'Montserrat',sans-serif; }
+    .alert { border-radius:8px; padding:13px 16px; font-size:13.5px; line-height:1.65; font-weight:600; margin:14px 0; display:flex; gap:10px; align-items:flex-start; }
+    .alert-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+    .alert-red   { background:#fff0ef; border:1px solid #f5b4ae; border-left:4px solid #c0392b; color:#7a1a10; }
+    .alert-amber { background:#fff8ec; border:1px solid #f5d08a; border-left:4px solid #e67e22; color:#7a4800; }
+    .alert-green { background:#edfaf2; border:1px solid #8fdba8; border-left:4px solid #2BB24B; color:#145c27; }
+    .alert-blue  { background:#e8f6fd; border:1px solid #90cce8; border-left:4px solid #119DD9; color:#003d66; }
+    .table-wrap { overflow-x:auto; margin:16px 0 6px; border-radius:8px; border:1px solid #d0e4f0; }
+    .data-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .data-table thead tr { background:linear-gradient(90deg,#004f80,#006FAC); }
+    .data-table th { color:#fff; padding:10px 12px; text-align:left; font-family:'Montserrat',sans-serif; font-weight:700; font-size:11px; letter-spacing:0.3px; }
+    .data-table td { padding:9px 12px; border-bottom:1px solid #e8eef4; vertical-align:middle; }
+    .data-table tbody tr:nth-child(even) { background:#f5f8fb; }
+    .data-table tbody tr:last-child td { border-bottom:none; }
+    .compound { font-family:'Montserrat',sans-serif; font-weight:700; font-size:12px; }
+    .badge { display:inline-block; padding:3px 9px; border-radius:20px; font-size:11px; font-weight:700; font-family:'Montserrat',sans-serif; white-space:nowrap; }
+    .badge-green { background:#e6f9ed; color:#1a7a35; border:1px solid #8fdba8; }
+    .badge-gray  { background:#f0f3f5; color:#666;   border:1px solid #d0d8e0; }
+    .table-note { font-size:11px; color:#888; font-style:italic; padding:8px 4px 0; line-height:1.5; }
+    .bullet { display:flex; gap:10px; margin-bottom:9px; align-items:flex-start; }
+    .bullet-dot { width:20px; height:20px; background:linear-gradient(135deg,#119DD9,#006FAC); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:3px; }
+    .bullet-dot svg { width:10px; height:10px; fill:none; stroke:white; stroke-width:1.5; }
+    .img-block { text-align:center; margin:20px 0; }
+    .img-block img { max-width:100%; height:auto; border-radius:10px; border:1px solid #d0e4f0; box-shadow:0 4px 16px rgba(0,60,100,0.1); display:block; margin:0 auto; }
+    .img-caption { font-size:11px; color:#777; margin-top:8px; font-style:italic; line-height:1.4; }
+    .filter-section { background:linear-gradient(135deg,#e8f6fd 0%,#edfaf2 100%); border:1.5px solid #90cce8; border-left:5px solid #006FAC; border-radius:12px; padding:22px 24px; margin:30px 0; box-shadow:0 4px 18px rgba(0,80,140,0.08); }
+    .filter-section h3 { color:#004f80; font-family:'Montserrat',sans-serif; font-size:16px; font-weight:800; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+    .filter-section p { margin-bottom:12px; font-size:14px; line-height:1.8; }
+    .filter-section p:last-child { margin-bottom:0; }
+    .filter-compare { display:flex; gap:16px; margin:20px 0; flex-wrap:wrap; }
+    .filter-card { flex:1; min-width:220px; background:#fff; border-radius:10px; padding:16px 18px; border:1.5px solid #c8e2f0; box-shadow:0 2px 10px rgba(0,60,100,0.06); }
+    .fc-title { font-family:'Montserrat',sans-serif; font-weight:800; font-size:13px; color:#004f80; margin-bottom:8px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .fc-badge     { font-size:9px; font-weight:700; background:#2BB24B; color:#fff; padding:2px 7px; border-radius:10px; letter-spacing:0.5px; }
+    .fc-badge-alt { font-size:9px; font-weight:700; background:#119DD9; color:#fff; padding:2px 7px; border-radius:10px; letter-spacing:0.5px; }
+    .filter-card ul { list-style:none; font-size:12.5px; color:#2a3a4a; line-height:1.9; }
+    .filter-card ul li::before { content:'✓  '; color:#2BB24B; font-weight:700; }
+    .filter-card ul li.con::before { content:'✗  '; color:#e74c3c; }
+    hr.section-div { border:none; border-top:1px solid #d0e4f0; margin:18px 0; }
+    .footer { background:linear-gradient(135deg,#003d66,#006FAC); color:#fff; padding:28px 28px 24px; text-align:center; }
+    .footer::before { content:''; display:block; height:4px; background:linear-gradient(90deg,#2BB24B,#119DD9,#2BB24B); margin-bottom:22px; border-radius:2px; }
+    .footer-logo { margin-bottom:16px; }
+    .footer-logo img { height:62px; width:auto; }
+    .thank-you { font-size:14.5px; color:#d8eef9; line-height:1.85; max-width:640px; margin:0 auto; }
+    .disclaimer { font-size:11px; color:#80b8d8; margin-top:16px; font-style:italic; line-height:1.6; }
+    /* ── GRADE BANNER ── */
+    .grade-banner { text-align:center; padding:22px 24px; font-family:'Montserrat',sans-serif; }
+    .grade-label  { font-size:12px; font-weight:700; opacity:0.85; margin-bottom:6px; letter-spacing:.08em; text-transform:uppercase; }
+    .grade-value  { font-size:80px; font-weight:800; line-height:1; }
+    .grade-note   { font-size:12px; opacity:0.70; margin-top:6px; font-style:italic; }
+    .grade-disclaimer { font-size:11px; opacity:0.72; margin-top:8px; font-style:italic; padding:0 16px; }
+    .grade-a-plus  { background:#1a7a3c; color:white; }
+    .grade-a       { background:#2BB24B; color:white; }
+    .grade-a-minus { background:#4db86a; color:white; }
+    /* ── CHART SECTIONS ── */
+    .chart-section { background:#fff; border:1px solid #d8e8f2; border-radius:10px; padding:20px 22px; margin:18px 0; box-shadow:0 2px 10px rgba(0,60,100,0.06); }
+    .chart-section h4 { font-family:'Montserrat',sans-serif; color:#004f80; font-size:13px; font-weight:700; margin-bottom:14px; }
+    .chart-wrap { position:relative; max-width:680px; margin:0 auto; }
+    .chart-legend { display:flex; gap:18px; justify-content:center; margin-top:10px; font-size:12px; font-family:'Montserrat',sans-serif; }
+    .legend-dot { width:13px; height:13px; border-radius:3px; display:inline-block; margin-right:5px; vertical-align:middle; }
+    /* ── GRADE SUMMARY ── */
+    .grade-summary { background:#fff; border:1px solid #d8e8f2; border-left:5px solid #004f80; border-radius:10px; padding:20px 24px; margin:28px 0 0; box-shadow:0 2px 10px rgba(0,60,100,0.06); }
+    .grade-summary h3 { font-family:'Montserrat',sans-serif; color:#004f80; font-size:15px; font-weight:700; margin-bottom:10px; }
+    .grade-summary p { font-size:14px; margin-bottom:8px; line-height:1.75; }
+    .grade-summary p:last-child { margin-bottom:0; }
+    .grade-mini { display:inline-block; padding:3px 14px; border-radius:7px; font-family:'Montserrat',sans-serif; font-weight:800; font-size:26px; margin-right:10px; vertical-align:middle; }
+    /* ── LEAD HISTORY TABLE ── */
+    .history-row-best td { font-weight:700; background:#edfaf2; }
+    @media (max-width:600px) { .header-title h1 { font-size:26px; } .stat-row,.filter-compare { flex-direction:column; } .scorecard-grid { grid-template-columns:repeat(2,1fr); } }
+    @media print { body { background:#fff; } .page-wrap { box-shadow:none; margin:0; border-radius:0; } }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <span class="report-badge">Quick Look Report</span>
+        <span class="site-name">TownWaterCheck.com</span>
+      </div>
+      <div class="logo-wrap"><img src="images/Logo-TWC.png" alt="TownWaterCheck.com" /></div>
+    </div>
+    <div class="header-body">
+      <div class="header-title">
+        <h1>Middletown, DE <span class="county">New Castle County</span></h1>
+        <div class="subtitle">Tap Water Quality Analysis &nbsp;&middot;&nbsp; Generated April 2026</div>
+      </div>
+    </div>
+    <div class="data-banner">
+      &#128200; Data sources: <span>EPA, state and local public water system data sources.</span>
+    </div>
+  </div>
+
+  <div class="grade-banner grade-a">
+    <div class="grade-label">Preliminary Tap Water Quality Grade</div>
+    <div class="grade-value">A</div>
+    <div class="grade-note">Full analysis coming soon in our Deep Dive report</div>
+    <div class="grade-disclaimer">Note that all conclusions represent our opinion and we recognize that others may reach different conclusions. Our grade reflects tap water quality &mdash; not the performance of the water supplier.</div>
+  </div>
+
+  <div class="content">
+
+    <div class="intro-box">
+      Here is the latest tap water report for <strong>Middletown, DE</strong>, in which we estimate
+      the data is about <strong>95%+ accurate</strong>. Look for our forthcoming <strong>Deep Dive Report</strong>
+      for even greater accuracy and depth. Check with local sources for additional information.
+    </div>
+
+    <div class="scorecard">
+      <div class="scorecard-title">&#9889; At-a-Glance Summary</div>
+      <div class="scorecard-grid">
+        <div class="sc-item"><span class="sc-dot sc-green"></span>Water Sources: Potomac &amp; Magothy aquifers &mdash; 3 deep confined wells (374&ndash;838 ft)</div>
+        <div class="sc-item"><span class="sc-dot sc-amber"></span>Geology: Piedmont Coastal Plain &mdash; source water rated very high susceptibility for metals</div>
+        <div class="sc-item"><span class="sc-dot sc-green"></span>PFAS: No detections in federal monitoring (2025)</div>
+        <div class="sc-item"><span class="sc-dot sc-green"></span>PFAS vs. Limits: All below federal MCLs</div>
+        <div class="sc-item"><span class="sc-dot sc-green"></span>Heavy Metals: Lead at 0.0 ppb (2024) &mdash; excellent</div>
+        <div class="sc-item"><span class="sc-dot sc-green"></span>DBPs: HAA5 at 8% of limit &middot; TTHM at 37% of limit &mdash; within limits</div>
+        <div class="sc-item"><span class="sc-dot sc-green"></span>Radiological: Radium at 20% of limit &middot; Gross alpha at 20% of limit</div>
+        <div class="sc-item"><span class="sc-dot sc-green"></span>Violations: None on record</div>
+        <div class="sc-item"><span class="sc-dot sc-amber"></span>Fluoride: Detected 0.42&ndash;0.61 ppm &mdash; below CDC-recommended 0.7 ppm</div>
+      </div>
+    </div>
+
+    <div class="map-wrap">
+      <iframe title="Map of Middletown, DE"
+        src="https://maps.google.com/maps?q=Middletown+DE&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+
+    <!-- Q1: Water Source -->
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 8 4 12.5 4 16a8 8 0 0016 0c0-3.5-4-8-8-14z"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 1</span>
+        <span class="section-title">Where does Middletown&rsquo;s tap water come from?</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>Groundwater &mdash; Upper Potomac and Magothy aquifers; three deep confined wells</div>
+    <div class="card">
+      <p>Middletown&rsquo;s municipal tap water is drawn from <strong>groundwater</strong> &mdash; specifically from the <strong>Upper Potomac and Magothy aquifers</strong> via <strong>three wells</strong> ranging in depth from <strong>374 to 838 feet</strong>. These are confined aquifers &mdash; meaning they are sandwiched between impermeable layers of rock or clay that protect them from surface contamination, agricultural runoff, and saltwater intrusion.</p>
+      <p>The system also has interconnections that can receive water from Artesian Water Company&rsquo;s northern New Castle County system when needed &mdash; a backup supply from 67 wells across the county.</p>
+      <p>Treatment at groundwater systems typically includes:</p>
+      <ul>
+        <li><strong>Aeration</strong> &mdash; removes dissolved gases such as iron, hydrogen sulfide, and radon by exposing water to air</li>
+        <li><strong>Filtration</strong> &mdash; removes iron, manganese, and fine particles</li>
+        <li><strong>Disinfection</strong> &mdash; chlorine kills bacteria and viruses before water enters the distribution system (maintained at 0.9&ndash;1.0 ppm residual)</li>
+      </ul>
+      <p>The confined aquifer design is a significant protective advantage. Surface-borne contaminants &mdash; pesticides, road runoff, industrial spills &mdash; cannot easily infiltrate to the depth of these wells. The source water assessment notes <strong>low susceptibility to pathogens and pesticides</strong>, though it does flag <strong>very high susceptibility for metals</strong> &mdash; a natural geology characteristic of the region rather than a result of industrial activity. Actual metal testing results confirm this concern is well-managed (lead at 0.0 ppb in 2024).</p>
+      <div class="img-block"><img src="images/Water Sources.jpg" alt="Illustration of a water system" style="max-width:560px;"/><div class="img-caption">Confined aquifer wells provide natural protection from surface contamination &mdash; Middletown&rsquo;s wells reach 374&ndash;838 feet deep</div></div>
+    </div>
+
+    <!-- Q2: Why care -->
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 2</span>
+        <span class="section-title">Why do we even care what&rsquo;s in our tap water?</span>
+      </div>
+    </div>
+    <div class="verdict verdict-blue"><span class="verdict-dot"></span>The water we drink is a primary building block of our long-term health</div>
+    <div class="card">
+      <p>Just like the air we breathe and the food we eat, the water we drink is a primary building block of our long-term health. While municipal systems meet basic standards, many &ldquo;forever chemicals&rdquo; (aka PFAS) and industrial byproducts aren&rsquo;t fully regulated yet, meaning they can build up in your body over time.</p>
+      <p>The good news? You don&rsquo;t need a massive renovation to protect yourself. There are tangible, low-cost filter upgrades available right now that deliver high-quality water at 1/1,000 the cost of bottled water. It&rsquo;s the most convenient and eco-friendly &mdash; no more lugging heavy plastic bottles from the store &mdash; and most affordable health upgrade you can make today.</p>
+      <div class="img-block"><img src="images/Family Drinking Water from Glasses.png" alt="Family drinking tap water from glasses" style="max-width:560px;"/><div class="img-caption">Clean, healthy tap water &mdash; the most affordable and eco-friendly health upgrade you can make</div></div>
+    </div>
+
+    <!-- Q3: Geology -->
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 3</span>
+        <span class="section-title">Local geology and nearby industry &mdash; effect on tap water</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>Piedmont Coastal Plain &mdash; confined aquifer protection; very high natural metal susceptibility noted in source water assessment</div>
+    <div class="card">
+      <p>Middletown sits in the <strong>Piedmont region of northern Delaware</strong>, near the transition to the Atlantic Coastal Plain. The underlying geology consists of weathered crystalline basement rock overlain by unconsolidated Cretaceous sediments &mdash; sands, gravels, and silts of the Potomac and Magothy formations. These are the same formations from which Middletown draws its water.</p>
+      <ul>
+        <li><strong>Very high metal susceptibility (source water assessment):</strong> Delaware&rsquo;s Division of Public Health rates Middletown&rsquo;s source water as having <strong>very high susceptibility for metals</strong>. This is a geological characteristic of the Potomac and Magothy aquifer formations, not the result of industrial contamination. The actual 2024 lead result of 0.0 ppb and clean copper result confirm that treatment is managing this risk effectively &mdash; but it is worth knowing and is why monitoring lead over time matters.</li>
+        <li><strong>Low pathogen and pesticide risk:</strong> Confined aquifer design and depth (374&ndash;838 ft) earn a <strong>low susceptibility rating for pathogens and pesticides</strong> &mdash; the impermeable layers above the aquifer block surface-borne contamination.</li>
+        <li><strong>Moderate petroleum susceptibility:</strong> The assessment rates petroleum hydrocarbons as a <strong>moderate susceptibility</strong> concern &mdash; consistent with suburban land use and proximity to Route 1/Route 301 corridors.</li>
+        <li><strong>Low PFAS source risk:</strong> Middletown&rsquo;s location away from major military airfields and industrial PFAS users is consistent with its zero PFAS detection result.</li>
+        <li><strong>Agricultural fringe:</strong> Southern New Castle County retains some agricultural land use. At confined-aquifer depths, nitrate infiltration is low risk &mdash; consistent with no nitrate violations on record.</li>
+      </ul>
+      <p>Bottom line: the geology creates a natural metal concern that the water department is actively and successfully managing. The clean lead result is particularly meaningful given this context.</p>
+    </div>
+
+    <!-- Q4: PFAS -->
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 4</span>
+        <span class="section-title">Does Middletown&rsquo;s water contain PFAS (&ldquo;Forever Chemicals&rdquo;)?</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>No PFAS detected &mdash; clean result across all 29 tested compounds, both sampling events</div>
+    <div class="card">
+      <p><strong>PFAS (&ldquo;Forever Chemicals&rdquo;)</strong> &mdash; per- and polyfluoroalkyl substances &mdash; are thousands of man-made chemicals used since the 1940s in non-stick pans, water-repellent clothing, food packaging, and firefighting foam. They do not break down in the environment or the human body, accumulating over time. Health risks include certain cancers, immune suppression, thyroid disruption, and developmental effects in children.</p>
+      <div class="alert alert-green"><span class="alert-icon">&#10003;</span><span><strong>No PFAS detected</strong> in Middletown&rsquo;s water supply. EPA&rsquo;s UCMR5 monitoring program tested for all 29 PFAS compounds at both treatment plant entry points &mdash; <strong>February 2025</strong> and again in <strong>August 2025</strong>. Every result at every facility was below the minimum reporting level (MRL) in both sampling events, meaning no detectable &ldquo;Forever Chemicals&rdquo; were found.</span></div>
+      <p>This is an outstanding outcome. Being tested twice (two monitoring events) and showing zero detections at two separate facilities provides a high level of confidence in this result. Fewer than half of U.S. water systems tested under UCMR5 achieved zero PFAS detections across all compounds.</p>
+      <div class="img-block"><img src="images/PFAS Sources.jpg" alt="Common sources of PFAS contamination in drinking water" style="max-width:560px;"/><div class="img-caption">Common sources of PFAS (&ldquo;Forever Chemicals&rdquo;) contamination &mdash; Middletown&rsquo;s water shows no detectable levels</div></div>
+    </div>
+
+    <!-- Q5: PFAS vs limits -->
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 5</span>
+        <span class="section-title">Do any PFAS measurements exceed state or federal limits?</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>No &mdash; zero detections; all below federal MCLs at both plants, both sampling dates</div>
+    <div class="card">
+      <p>EPA finalized new <strong>MCL (Maximum Contaminant Level)</strong> standards for six PFAS compounds in April 2024. Delaware does not have its own state PFAS MCLs &mdash; federal limits apply. All results are in <strong>ppt (parts per trillion)</strong> &mdash; roughly one drop in 20 Olympic-size swimming pools.</p>
+      <div class="stat-row">
+        <div class="stat-card stat-green"><div class="stat-value">ND</div><div class="stat-label">PFOA</div><div class="stat-sub">Fed MCL: 4 ppt<br/>Not detected &#10003;</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">ND</div><div class="stat-label">PFOS</div><div class="stat-sub">Fed MCL: 4 ppt<br/>Not detected &#10003;</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">ND</div><div class="stat-label">PFHxS</div><div class="stat-sub">Fed MCL: 10 ppt<br/>Not detected &#10003;</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">ND</div><div class="stat-label">PFNA</div><div class="stat-sub">Fed MCL: 10 ppt<br/>Not detected &#10003;</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">ND</div><div class="stat-label">HFPO-DA</div><div class="stat-sub">Fed MCL: 10 ppt<br/>Not detected &#10003;</div></div>
+      </div>
+      <div class="chart-section">
+        <h4>PFAS (&ldquo;Forever Chemical&rdquo;) Contaminant Levels &mdash; % of EPA Limit</h4>
+        <div class="chart-wrap"><canvas id="chart-pfas"></canvas></div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:#2BB24B;"></span>Within EPA Limits</span>
+          <span><span class="legend-dot" style="background:#e74c3c;"></span>Above Current or Future EPA Limits</span>
+        </div>
+      </div>
+      <div class="alert alert-green"><span class="alert-icon">&#10003;</span><span><strong>All 29 UCMR5 PFAS compounds: not detected</strong> at either treatment plant in either sampling event (Feb 2025 and Aug 2025). Middletown&rsquo;s groundwater source shows no measurable PFAS contamination &mdash; an excellent result placing it in the top tier of U.S. water systems by this measure.</span></div>
+    </div>
+
+    <!-- Q6: Heavy Metals -->
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 6</span>
+        <span class="section-title">Heavy metals in the water supply vs. EPA limits</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>Lead at 0.0 ppb (2024) &mdash; exceptional result; consistently low across all monitoring cycles</div>
+    <div class="card">
+      <p>The five heavy metals of greatest concern in drinking water are <strong>lead, arsenic, chromium, mercury, and cadmium</strong>. Lead and copper are regulated via EPA&rsquo;s Lead and Copper Rule (LCR), which sets an <em>action level</em> based on the 90th percentile of tap samples rather than an absolute MCL. Levels are reported in <strong>ppb (parts per billion)</strong>.</p>
+      <div class="stat-row">
+        <div class="stat-card stat-green"><div class="stat-value">0.0</div><div class="stat-label">Lead (ppb)</div><div class="stat-sub">Action Level: 15 ppb<br/>0% of action level &#10003;</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">ND</div><div class="stat-label">Arsenic</div><div class="stat-sub">MCL: 10 ppb<br/>No violations &#10003;</div></div>
+      </div>
+      <p>Lead in tap water almost always comes from lead service lines or lead solder in <em>household plumbing</em>, not from the water source itself. Middletown&rsquo;s 90th percentile result of <strong>0.0 ppb</strong> in December 2024 is the best possible reading. The historical record is equally strong:</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Monitoring Period</th><th>90th Pct Lead</th><th>% of 10 ppb (WHO)</th><th>% of 15 ppb (EPA AL)</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr class="history-row-best"><td>Dec 2024 (most recent)</td><td>0.0 ppb</td><td>0%</td><td>0%</td><td><span class="badge badge-green">&#10003; Excellent</span></td></tr>
+            <tr><td>Jun 2021</td><td>0.66 ppb</td><td>6.6%</td><td>4.4%</td><td><span class="badge badge-green">&#10003; Well below</span></td></tr>
+            <tr><td>Dec 2021</td><td>0.54 ppb</td><td>5.4%</td><td>3.6%</td><td><span class="badge badge-green">&#10003; Well below</span></td></tr>
+            <tr><td>Dec 2018</td><td>0.53 ppb</td><td>5.3%</td><td>3.5%</td><td><span class="badge badge-green">&#10003; Well below</span></td></tr>
+            <tr><td>Dec 2015</td><td>0.0 ppb</td><td>0%</td><td>0%</td><td><span class="badge badge-green">&#10003; Excellent</span></td></tr>
+            <tr><td>Dec 2012</td><td>0.5 ppb</td><td>5.0%</td><td>3.3%</td><td><span class="badge badge-green">&#10003; Well below</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Note: We use the WHO health-based guideline of 10 ppb as our primary benchmark, which is more protective than the EPA 15 ppb action level. Both columns shown for reference.</p>
+      <div class="chart-section">
+        <h4>Lead Contaminant Levels &mdash; % of EPA Action Level (15 ppb)</h4>
+        <div class="chart-wrap"><canvas id="chart-metals"></canvas></div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:#2BB24B;"></span>Within EPA Limits</span>
+          <span><span class="legend-dot" style="background:#e74c3c;"></span>Above EPA Action Level</span>
+        </div>
+      </div>
+      <div class="alert alert-green"><span class="alert-icon">&#10003;</span><span>Middletown&rsquo;s heavy metals performance is exceptional. The 2024 lead result of 0.0 ppb &mdash; zero &mdash; is the best possible reading, and the pattern across 12+ years of monitoring shows a consistently well-performing water system.</span></div>
+    </div>
+
+    <!-- Q7: Other contaminants -->
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 7</span>
+        <span class="section-title">Other contaminants &mdash; disinfection byproducts, nitrate, radiological</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>All within limits &mdash; HAA5 at 8%, TTHM at 37%, Radium at 20% of respective EPA limits</div>
+    <div class="card">
+      <p>Beyond PFAS and heavy metals, Middletown&rsquo;s 2024 CCR (Consumer Confidence Report) provides measured values for disinfection byproducts, radiological contaminants, and key inorganic compounds. All are within EPA limits.</p>
+      <div class="stat-row">
+        <div class="stat-card stat-green"><div class="stat-value">5</div><div class="stat-label">HAA5 (ppb)</div><div class="stat-sub">MCL: 60 ppb<br/>8.3% of limit &#10003;</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">30</div><div class="stat-label">TTHM (ppb)</div><div class="stat-sub">MCL: 80 ppb<br/>37.5% of limit &#10003;</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">1.0</div><div class="stat-label">Radium (pCi/L)</div><div class="stat-sub">MCL: 5 pCi/L<br/>20% of limit &#10003;</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">3</div><div class="stat-label">Gross Alpha (pCi/L)</div><div class="stat-sub">MCL: 15 pCi/L<br/>20% of limit &#10003;</div></div>
+      </div>
+      <ul style="margin-top:6px;">
+        <li><strong>HAA5 (Haloacetic acids):</strong> Highest detected 5 ppb; range 0&ndash;4.96 ppb. MCL: 60 ppb. HAA5 forms when chlorine reacts with naturally occurring organic matter. At 8% of the MCL, this is a very low result typical of a well-managed groundwater system.</li>
+        <li><strong>TTHM (Total trihalomethanes):</strong> Highest detected 30 ppb; range 1.27&ndash;29.53 ppb. MCL: 80 ppb. TTHMs are a second class of disinfection byproducts. At 37% of the MCL, this result is within normal range for a chlorinated groundwater system &mdash; no concern, though it will be monitored in our Deep Dive.</li>
+        <li><strong>Radium 226/228:</strong> Highest 1.0 pCi/L; range 0.97&ndash;0.99 pCi/L. MCL: 5 pCi/L. Radium occurs naturally in the Potomac and Magothy aquifer formations &mdash; consistent with the &ldquo;very high metal susceptibility&rdquo; rating in the source water assessment. At 20% of the MCL, no concern. Monitoring over time is warranted given the geology.</li>
+        <li><strong>Gross alpha (excl. radon and uranium):</strong> Highest 3 pCi/L; range 1.8&ndash;2.77 pCi/L. MCL: 15 pCi/L. Also geologically driven. 20% of limit.</li>
+        <li><strong>Copper:</strong> 90th percentile 0.457 ppm. Action level: 1.3 ppm. Only 35% of the action level &mdash; excellent.</li>
+        <li><strong>Chlorine residual:</strong> Maintained at 0.9&ndash;1.0 ppm (MRDL: 4 ppm) &mdash; standard disinfection residual, well within limits.</li>
+        <li><strong>Nitrate:</strong> Not detected at levels requiring reporting. No violations on record. Confined aquifer design provides natural protection.</li>
+        <li><strong>Lithium (UCMR5):</strong> Below 9 µg/L (minimum reporting level) at both treatment plants. No EPA MCL established for lithium.</li>
+      </ul>
+      <div class="chart-section">
+        <h4>Other Tap Water Contaminant Levels &mdash; % of EPA Limit</h4>
+        <div class="chart-wrap"><canvas id="chart-other"></canvas></div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:#2BB24B;"></span>Within EPA Limits</span>
+          <span><span class="legend-dot" style="background:#e74c3c;"></span>Above EPA Limits</span>
+        </div>
+      </div>
+      <div class="alert alert-green"><span class="alert-icon">&#10003;</span><span>All regulated contaminants in Middletown&rsquo;s 2024 CCR are within EPA limits. The modest TTHM reading (37% of limit) and naturally occurring radium (20% of limit) are the only items worth watching in future monitoring cycles &mdash; neither is a current concern.</span></div>
+    </div>
+
+    <!-- Q8: Violations -->
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 8</span>
+        <span class="section-title">Does Middletown have any recent tap water compliance violations?</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>No violations on record</div>
+    <div class="card">
+      <div class="alert alert-green"><span class="alert-icon">&#10003;</span><span><strong>No compliance violations</strong> on record for the Middletown Water Department. The water system has maintained a clean regulatory history across all monitored parameters in the federal Safe Drinking Water Information System (SDWIS).</span></div>
+      <p style="margin-top:13px;">Compliance violations are issued when a water system fails to meet a regulatory standard or fails to properly monitor and report results. Middletown&rsquo;s clean record &mdash; combined with the zero PFAS detections and near-zero lead results &mdash; is characteristic of a well-managed water department.</p>
+      <p><strong>Important context:</strong> No violations does not mean contaminant-free. Some contaminants may be present at sub-limit levels. The Deep Dive report will provide a more complete picture using Consumer Confidence Report data.</p>
+    </div>
+
+    <!-- Q9: Fluoride -->
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V10l8-8 8 8v10M10 20v-6h4v6"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 9</span>
+        <span class="section-title">Is Middletown&rsquo;s water fluoridated?</span>
+      </div>
+    </div>
+    <div class="verdict verdict-amber"><span class="verdict-dot"></span>Fluoride detected at 0.42&ndash;0.61 ppm &mdash; below the CDC-recommended 0.7 ppm</div>
+    <div class="card">
+      <div class="alert alert-amber"><span class="alert-icon">&#8505;</span><span><strong>Fluoride is present in Middletown&rsquo;s water at 0.42&ndash;0.61 ppm</strong> (2024 CCR). The CDC-recommended level for dental health is <strong>0.7 mg/L</strong>. Middletown&rsquo;s reading falls below this optimal level. Whether this reflects natural fluoride from the Potomac/Magothy aquifers or active fluoridation at a lower level is not specified in the CCR. The MCL for fluoride is 2.0 ppm &mdash; well above what is detected here.</span></div>
+      <p>What this means practically:</p>
+      <ul>
+        <li>Fluoride <em>is</em> present in the water &mdash; this is not a fluoride-free supply</li>
+        <li>The level (0.42&ndash;0.61 ppm) is below the 0.7 ppm target recommended by CDC for optimal dental protection</li>
+        <li>For adults, this is unlikely to be significant. For children, discuss fluoride supplementation with your dentist if you are relying on tap water as a primary fluoride source</li>
+        <li>If you install a reverse osmosis filter, it will remove this fluoride &mdash; making fluoridated toothpaste essential</li>
+      </ul>
+      <div class="img-block"><img src="images/Fluoride Teeth Image.jpg" alt="Fluoride toothpaste for dental health" style="max-width:340px;"/><div class="img-caption">Fluoridated toothpaste is important, especially if fluoride levels in the water are below the CDC-recommended 0.7 ppm</div></div>
+    </div>
+
+    <!-- Q10: Infrastructure -->
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 10</span>
+        <span class="section-title">Is Middletown undertaking any major water infrastructure improvements?</span>
+      </div>
+    </div>
+    <div class="verdict verdict-blue"><span class="verdict-dot"></span>Infrastructure details available in our Deep Dive report</div>
+    <div class="card">
+      <p>Information on capital improvement plans, water main replacement projects, lead service line inventory, and treatment upgrades for the Middletown Water Department requires review of local utility reports and Delaware DNREC records. Middletown is one of Delaware&rsquo;s fastest-growing municipalities, which means infrastructure capacity and expansion planning are ongoing priorities.</p>
+      <div class="alert alert-blue"><span class="alert-icon">&#8505;</span><span>Detailed infrastructure and improvement data for Middletown will be available in our Deep Dive report. Given Middletown&rsquo;s rapid population growth, capital investments in water capacity are likely ongoing.</span></div>
+    </div>
+
+    <!-- GRADE SUMMARY -->
+    <div class="grade-summary">
+      <h3>Why Middletown Received a <span class="grade-mini grade-a" style="background:#2BB24B;color:white;">A</span> Grade</h3>
+      <p><strong>Why Middletown earned an A:</strong></p>
+      <ul>
+        <li><strong>No PFAS detected:</strong> Federal UCMR5 monitoring found zero detectable &ldquo;Forever Chemicals&rdquo; across all 29 tested compounds &mdash; at two separate treatment plants, in two independent sampling events (February 2025 and August 2025). This double confirmation is particularly reassuring.</li>
+        <li><strong>Lead at 0.0 ppb:</strong> The most recent 90th percentile lead result (December 2024) was zero &mdash; the best possible reading. The historical record going back to 2012 shows consistently excellent results, with the highest ever recorded at just 0.66 ppb (4.4% of EPA&rsquo;s action level). This is especially notable given the aquifer&rsquo;s flagged susceptibility to metals.</li>
+        <li><strong>DBPs and radiologicals within limits:</strong> HAA5 at 8% of limit, TTHMs at 37% of limit, combined radium at 20% of limit, gross alpha at 20% of limit &mdash; all comfortably within EPA standards.</li>
+        <li><strong>Clean compliance record:</strong> No health-based or monitoring violations appear in the federal SDWIS database.</li>
+      </ul>
+      <p><strong>Why not A+:</strong> The incorporation of 2024 CCR data &mdash; specifically TTHMs at 37% of the MCL and naturally occurring radium at 20% of the MCL &mdash; produces a WQI score of approximately 0.36, placing the grade in the A range (0.25&ndash;1.5) rather than A+ (&lt;0.25). These are not health concerns at current levels, but they move the needle just above the A+ threshold. The Deep Dive report will refine this further.</p>
+    </div>
+
+    <!-- FILTER SECTION -->
+    <div class="filter-section">
+      <h3>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#004f80"><path d="M3 4a1 1 0 011-1h16a1 1 0 01.8 1.6l-6.8 9V21l-4-2v-6.4L3.2 5.6A1 1 0 013 4z"/></svg>
+        Our Tap Water Filter Recommendation for Middletown, DE
+      </h3>
+      <p>Middletown&rsquo;s tap water has a remarkably clean profile &mdash; no PFAS detected, effectively zero lead, and no violations. <strong>Drinking your tap water unfiltered is a completely reasonable choice.</strong> If you prefer filtered water for taste, additional peace of mind, or as a precaution against future changes, here are our recommendations:</p>
+      <div class="bullet"><span class="bullet-dot"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 3L8 2"/></svg></span><span><strong>Lead protection</strong> &mdash; always advisable as a precaution in homes with older plumbing (pre-1986 construction may have lead solder)</span></div>
+      <div class="bullet"><span class="bullet-dot"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 3L8 2"/></svg></span><span><strong>Taste improvement</strong> &mdash; chlorine residual, while essential for disinfection, can affect taste; a carbon filter addresses this simply</span></div>
+      <hr class="section-div"/>
+      <div class="filter-compare">
+        <div class="filter-card">
+          <div class="fc-title">&#127859; Pitcher Carbon Block Filter <span class="fc-badge">BEST FIT FOR MIDDLETOWN</span></div>
+          <ul>
+            <li>NSF/ANSI 53 certified for lead (and PFAS, for premium models)</li>
+            <li>Reduces chlorine taste &amp; odor</li>
+            <li>No installation required</li>
+            <li>Low cost ($35&ndash;$90), easy to use</li>
+            <li>Retains beneficial fluoride and minerals</li>
+            <li class="con">Limited capacity vs. under-sink systems</li>
+          </ul>
+        </div>
+        <div class="filter-card">
+          <div class="fc-title">&#128167; Under-Sink RO Filter <span class="fc-badge-alt">OPTIONAL UPGRADE</span></div>
+          <ul>
+            <li>Most comprehensive protection available</li>
+            <li>Removes lead, PFAS, nitrate, arsenic, radium</li>
+            <li>NSF/ANSI 58 certified</li>
+            <li>Recommend: add re-mineralization + UV stage</li>
+            <li>Cost: $200&ndash;$500 installed</li>
+            <li class="con">Removes fluoride &mdash; use fluoride toothpaste</li>
+            <li class="con">Requires installation &amp; regular maintenance</li>
+          </ul>
+        </div>
+      </div>
+      <p>Given Middletown&rsquo;s clean PFAS results and near-zero lead, a certified pitcher filter is the practical, right-sized choice for most households here. An RO system is not required by this water profile &mdash; but is a valid choice for those who want maximum protection or who have infants or immunocompromised family members.</p>
+      <div class="img-block"><img src="images/Carbon Filter.jpg" alt="Pitcher-style carbon block filter" style="max-width:380px;"/><div class="img-caption">A certified pitcher filter is a great fit for Middletown&rsquo;s clean water profile</div></div>
+      <p>If you use an RO filter, remember it removes fluoride &mdash; use <strong>fluoridated toothpaste</strong> consistently. Look for NSF/ANSI 53 certification on any filter you purchase.</p>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo"><img src="images/Logo-TWC.png" alt="TownWaterCheck.com"/></div>
+    <div class="thank-you">
+      <p>Thank you for reading our report. We hope the TownWaterCheck.com <strong style="color:#2BB24B;">Quick Look Report</strong> has proven helpful. Keep an eye out for our <strong style="color:#2BB24B;">Deep Dive Report</strong> for even greater accuracy and depth.</p>
+      <br/>
+      <p>TownWaterCheck.com wishes you a <strong>healthy and informed life</strong> and a <strong>cleaner, more beautiful planet.</strong></p>
+    </div>
+    <div class="disclaimer">All conclusions represent our opinion; others may reach different conclusions. Our grade reflects tap water quality &mdash; not the performance of the water supplier. Data estimated 95%+ accurate &mdash; for definitive information consult local water quality authorities and your most recent Consumer Confidence Report (CCR).<br/><br/>
+      <ol style="text-align:left;padding-left:20px;margin:6px 0;line-height:1.85;">
+        <li>Relatively recent discoveries that even miniscule ppt (parts per trillion) levels of PFAS are harmful, and the resulting legislation, have created a very challenging situation for water systems as they work towards compliance.</li>
+        <li>The influence of contaminants on health generally relates to chronic, long-term, not acute or immediate effects. We make no claims, positive or negative, regarding tap water quality.</li>
+        <li>The information contained in this report may not reflect the views of our advisors.</li>
+        <li>Please contact TownWaterCheck for any errors or omissions.</li>
+        <li>For purposes of consistency, we generally use EPA contaminant limits throughout this report, but may periodically cite state or local limits.</li>
+      </ol><br/>
+      &copy; TownWaterCheck.com &nbsp;&middot;&nbsp; Middletown, DE Quick Look Report &nbsp;&middot;&nbsp; April 2026</div>
+  </footer>
+
+</div>
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+
+    // PFAS chart — all non-detect, suppress
+    (function() {
+      var el = document.getElementById('chart-pfas');
+      if (el) { var s = el.closest('.chart-section'); if (s) s.style.display='none'; }
+    })();
+
+    // Metals chart — show lead history (use 2021 max 0.66 ppb as representative)
+    (function() {
+      var el = document.getElementById('chart-metals');
+      if (!el) return;
+      new Chart(el, {
+        type: 'bar',
+        data: {
+          labels: ["Lead (2024)", "Lead (2021 max)", "Lead (2018)", "Lead (2012)"],
+          datasets: [{
+            data: [0.0, 4.4, 3.5, 3.3],
+            backgroundColor: ["#2BB24B","#2BB24B","#2BB24B","#2BB24B"],
+            borderColor:     ["#2BB24B","#2BB24B","#2BB24B","#2BB24B"],
+            borderWidth: 1, barPercentage: 0.55
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: ['Middletown, DE \u2013 Lead Monitoring History', '% of EPA Action Level (15 ppb)'], font: { family: 'Montserrat', size: 12, weight: '700' }, color: '#004f80', padding: { bottom: 14 } },
+            annotation: { annotations: { limit100: { type: 'line', yMin: 100, yMax: 100, borderColor: '#333', borderWidth: 1.5, borderDash: [6,4],
+              label: { display: true, content: '100% = EPA Action Level', position: 'end', font: { size: 10 }, backgroundColor: 'rgba(255,255,255,0.85)', color: '#333' } } } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 115, title: { display: true, text: '% of EPA Action Level', font: { family: 'Montserrat', size: 11 } }, ticks: { callback: function(v) { return v + '%'; } } },
+            x: { ticks: { font: { family: 'Montserrat', size: 10 } } }
+          }
+        },
+        plugins: [{ id: 'barLabels', afterDatasetsDraw: function(chart) {
+          var ctx2 = chart.ctx, meta = chart.getDatasetMeta(0);
+          chart.data.datasets[0].data.forEach(function(val, i) {
+            var bar = meta.data[i];
+            ctx2.save(); ctx2.font = 'bold 11px Montserrat,sans-serif';
+            ctx2.fillStyle = '#333'; ctx2.textAlign = 'center';
+            var label = val === 0 ? '0%' : val.toFixed(1) + '%';
+            ctx2.fillText(label, bar.x, bar.y - 6); ctx2.restore();
+          });
+        } }]
+      });
+    })();
+
+    // Other contaminants chart — real CCR values
+    (function() {
+      var el = document.getElementById('chart-other');
+      if (!el) return;
+      new Chart(el, {
+        type: 'bar',
+        data: {
+          labels: ["HAA5", "TTHM", "Radium 226/228", "Gross Alpha", "Copper"],
+          datasets: [{
+            data: [8.3, 37.5, 20.0, 20.0, 35.2],
+            backgroundColor: ["#2BB24B","#2BB24B","#2BB24B","#2BB24B","#2BB24B"],
+            borderColor:     ["#2BB24B","#2BB24B","#2BB24B","#2BB24B","#2BB24B"],
+            borderWidth: 1, barPercentage: 0.6
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: ['Middletown, DE \u2013 Other Regulated Contaminants', '% of EPA Limit (2024 CCR Data)'], font: { family: 'Montserrat', size: 12, weight: '700' }, color: '#004f80', padding: { bottom: 14 } },
+            annotation: { annotations: { limit100: { type: 'line', yMin: 100, yMax: 100, borderColor: '#333', borderWidth: 1.5, borderDash: [6,4],
+              label: { display: true, content: '100% = EPA Limit', position: 'end', font: { size: 10 }, backgroundColor: 'rgba(255,255,255,0.85)', color: '#333' } } } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 115, title: { display: true, text: '% of EPA Limit', font: { family: 'Montserrat', size: 11 } }, ticks: { callback: function(v) { return v + '%'; } } },
+            x: { ticks: { font: { family: 'Montserrat', size: 10 } } }
+          }
+        },
+        plugins: [{ id: 'barLabels', afterDatasetsDraw: function(chart) {
+          var ctx2 = chart.ctx, meta = chart.getDatasetMeta(0);
+          chart.data.datasets[0].data.forEach(function(val, i) {
+            var bar = meta.data[i];
+            ctx2.save(); ctx2.font = 'bold 11px Montserrat,sans-serif';
+            ctx2.fillStyle = '#333'; ctx2.textAlign = 'center';
+            ctx2.fillText(val.toFixed(1) + '%', bar.x, bar.y - 6); ctx2.restore();
+          });
+        } }]
+      });
+    })();
+  });
+  </script>
+</body>
+</html>
